@@ -443,160 +443,69 @@
     rail.after(more);
   });
 
-})();
 
-
-/* ═════════ v2: tech popovers and case-study dialog ═════════ */
-(() => {
-  "use strict";
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const TECH = {"python": {"n": "Python", "u": "Flask services and the Raspberry Pi production counter at MinebeaMitsumi. FastAPI and scikit-learn in my own projects.", "l": "https://www.python.org/", "i": 1, "m": "Py"}, "typescript": {"n": "TypeScript", "u": "Used with NestJS and React on the factory systems at MinebeaMitsumi.", "l": "https://www.typescriptlang.org/", "i": 1, "m": "Ty"}, "javascript": {"n": "JavaScript", "u": "Front-end behaviour, the HTMX pages at Biomass Exchange, and my freelance web projects.", "l": "https://developer.mozilla.org/docs/Web/JavaScript", "i": 1, "m": "Ja"}, "csharp": {"n": "C#", "u": "The RAG assistant at Max Savings (ASP.NET Core and Blazor) and the Teeth production counter.", "l": "https://learn.microsoft.com/dotnet/csharp/", "i": 1, "m": "C#"}, "go": {"n": "Go", "u": "Built the email notification system at Biomass Exchange. Basic level.", "l": "https://go.dev/", "i": 1, "m": "Go"}, "sql": {"n": "SQL", "u": "Daily use across PostgreSQL, SQL Server, SQLite and MySQL.", "l": "https://en.wikipedia.org/wiki/SQL", "i": 0, "m": "SQL"}, "php": {"n": "PHP", "u": "Jamoon Laundry, a freelance booking system (PHP and MySQL).", "l": "https://www.php.net/", "i": 1, "m": "PH"}, "java": {"n": "Java", "u": "", "l": "https://dev.java/", "i": 1, "m": "Ja"}, "c": {"n": "C", "u": "", "l": "https://en.wikipedia.org/wiki/C_(programming_language)", "i": 1, "m": "C"}, "cpp": {"n": "C++", "u": "", "l": "https://isocpp.org/", "i": 1, "m": "C+"}, "dart": {"n": "Dart", "u": "Jame, my mobile inventory and sales app (Flutter).", "l": "https://dart.dev/", "i": 1, "m": "Da"}, "nestjs": {"n": "NestJS", "u": "Used on the factory systems at MinebeaMitsumi.", "l": "https://nestjs.com/", "i": 1, "m": "Ne"}, "express": {"n": "Express", "u": "", "l": "https://expressjs.com/", "i": 1, "m": "Ex"}, "flask": {"n": "Flask", "u": "Used on internal systems at MinebeaMitsumi.", "l": "https://flask.palletsprojects.com/", "i": 1, "m": "Fl"}, "fastapi": {"n": "FastAPI", "u": "Backend of DataPilot AI and my Python RAG chatbot.", "l": "https://fastapi.tiangolo.com/", "i": 1, "m": "Fa"}, "dotnet": {"n": "ASP.NET Core", "u": "Backend of the RAG assistant at Max Savings, with SignalR for streaming chat.", "l": "https://dotnet.microsoft.com/apps/aspnet", "i": 1, "m": "AS"}, "signalr": {"n": "SignalR", "u": "Real-time streaming chat and upload progress in the RAG assistant.", "l": "https://learn.microsoft.com/aspnet/core/signalr/introduction", "i": 0, "m": "SR"}, "socketio": {"n": "Socket.IO", "u": "", "l": "https://socket.io/", "i": 1, "m": "So"}, "react": {"n": "React", "u": "Front end of the factory systems at MinebeaMitsumi, and of DataPilot AI.", "l": "https://react.dev/", "i": 1, "m": "Re"}, "nextjs": {"n": "Next.js", "u": "", "l": "https://nextjs.org/", "i": 1, "m": "Ne"}, "blazor": {"n": "Blazor", "u": "Blazor WebAssembly front end of the RAG chat app at Max Savings.", "l": "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor", "i": 1, "m": "Bl"}, "tailwind": {"n": "Tailwind CSS", "u": "Interface of DataPilot AI.", "l": "https://tailwindcss.com/", "i": 1, "m": "Ta"}, "htmx": {"n": "HTMX", "u": "Booking history pages at Biomass Exchange.", "l": "https://htmx.org/", "i": 1, "m": "HT"}, "flutter": {"n": "Flutter", "u": "Jame, my mobile inventory and sales app.", "l": "https://flutter.dev/", "i": 1, "m": "Fl"}, "postgresql": {"n": "PostgreSQL", "u": "Used on the factory systems at MinebeaMitsumi and for notifications at Biomass Exchange.", "l": "https://www.postgresql.org/", "i": 1, "m": "Po"}, "sqlserver": {"n": "SQL Server", "u": "Metadata database in ChatBotRAG.", "l": "https://www.microsoft.com/sql-server", "i": 1, "m": "SQ"}, "sqlite": {"n": "SQLite", "u": "Local storage in ChatBotRAG and the Jamoon Skincare shop.", "l": "https://sqlite.org/", "i": 1, "m": "SQ"}, "mysql": {"n": "MySQL", "u": "Jamoon Laundry.", "l": "https://www.mysql.com/", "i": 1, "m": "My"}, "redis": {"n": "Redis", "u": "Cache in the RAG assistant at Max Savings.", "l": "https://redis.io/", "i": 1, "m": "Re"}, "mongodb": {"n": "MongoDB", "u": "DataPilot AI and the chicken-farm monitoring project.", "l": "https://www.mongodb.com/", "i": 1, "m": "Mo"}, "prisma": {"n": "Prisma", "u": "ORM on the factory systems at MinebeaMitsumi.", "l": "https://www.prisma.io/", "i": 1, "m": "Pr"}, "qdrant": {"n": "Qdrant", "u": "Vector database for the RAG assistant at Max Savings and for ChatBotRAG.", "l": "https://qdrant.tech/", "i": 1, "m": "Qd"}, "ollama": {"n": "Ollama", "u": "Local LLMs: the fallback for the leave bot at MinebeaMitsumi and the models in my RAG projects.", "l": "https://ollama.com/", "i": 1, "m": "Ol"}, "openai": {"n": "OpenAI API", "u": "LLM and embedding option in the RAG assistant at Max Savings.", "l": "https://platform.openai.com/", "i": 0, "m": "AI"}, "sklearn": {"n": "scikit-learn", "u": "Model training in DataPilot AI.", "l": "https://scikit-learn.org/", "i": 1, "m": "sc"}, "bm25": {"n": "BM25", "u": "Keyword half of the hybrid search in the RAG assistant at Max Savings.", "l": "https://en.wikipedia.org/wiki/Okapi_BM25", "i": 0, "m": "BM"}, "hybrid": {"n": "Hybrid search", "u": "Keyword search plus vector search, so questions that use the exact words and questions that use different words both find the right passage.", "l": "", "i": 0, "m": "HY"}, "embeddings": {"n": "Embeddings", "u": "Compared three embedding models for the RAG assistant at Max Savings.", "l": "", "i": 0, "m": "EM"}, "rageval": {"n": "RAG evaluation", "u": "Compared chunking strategies and embedding models with BLEU, GLEU, F1 and human review.", "l": "", "i": 0, "m": "EV"}, "docker": {"n": "Docker", "u": "Runs the internal systems at MinebeaMitsumi.", "l": "https://www.docker.com/", "i": 1, "m": "Do"}, "ubuntu": {"n": "Ubuntu", "u": "Server OS for the internal systems at MinebeaMitsumi.", "l": "https://ubuntu.com/", "i": 1, "m": "Ub"}, "linux": {"n": "Linux", "u": "Development and deployment at Biomass Exchange.", "l": "https://www.kernel.org/", "i": 1, "m": "Li"}, "nginx": {"n": "nginx", "u": "", "l": "https://nginx.org/", "i": 1, "m": "ng"}, "caddy": {"n": "Caddy", "u": "", "l": "https://caddyserver.com/", "i": 1, "m": "Ca"}, "cloudflare": {"n": "Cloudflare Tunnel", "u": "", "l": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/", "i": 1, "m": "Cl"}, "grafana": {"n": "Grafana", "u": "Server and container dashboards at MinebeaMitsumi.", "l": "https://grafana.com/", "i": 1, "m": "Gr"}, "prometheus": {"n": "Prometheus", "u": "Metrics behind the server and container dashboards at MinebeaMitsumi.", "l": "https://prometheus.io/", "i": 1, "m": "Pr"}, "githubactions": {"n": "GitHub Actions", "u": "", "l": "https://github.com/features/actions", "i": 1, "m": "Gi"}, "git": {"n": "Git", "u": "", "l": "https://git-scm.com/", "i": 1, "m": "Gi"}, "azuredevops": {"n": "Azure DevOps", "u": "Pull requests and code review at Max Savings.", "l": "https://azure.microsoft.com/products/devops", "i": 1, "m": "Az"}, "raspberrypi": {"n": "Raspberry Pi", "u": "Production counter at MinebeaMitsumi (GPIO input, Python).", "l": "https://www.raspberrypi.com/", "i": 1, "m": "Ra"}, "telegram": {"n": "Telegram Bot API", "u": "The leave bot and Mini App at MinebeaMitsumi.", "l": "https://core.telegram.org/bots/api", "i": 1, "m": "Te"}, "figma": {"n": "Figma", "u": "UI designs at Max Savings and Biomass Exchange.", "l": "https://www.figma.com/", "i": 1, "m": "Fi"}, "jest": {"n": "Jest", "u": "", "l": "https://jestjs.io/", "i": 1, "m": "Je"}, "vitest": {"n": "Vitest", "u": "", "l": "https://vitest.dev/", "i": 1, "m": "Vi"}, "xunit": {"n": "xUnit", "u": "Unit tests for the .NET RAG assistant at Max Savings.", "l": "https://xunit.net/", "i": 0, "m": "xU"}, "khqr": {"n": "Bakong KHQR", "u": "Payment checking in the Jamoon Skincare shop.", "l": "https://bakong.nbc.gov.kh/", "i": 0, "m": "KH"}};
-
-  /* ── tech popover ── */
-  const pop = document.createElement("div");
-  pop.className = "tech-pop";
-  pop.setAttribute("role", "dialog");
-  pop.hidden = true;
-  document.body.appendChild(pop);
-  let openChip = null;
-
-  const icon = (id) => {
-    const t = TECH[id];
-    return t.i
-      ? `<span class="tech-ic" style="background-image:url(assets/tech/${id}.svg)" aria-hidden="true"></span>`
-      : `<span class="tech-mono" aria-hidden="true">${t.m}</span>`;
-  };
-
-  function closePop() {
-    if (openChip) openChip.setAttribute("aria-expanded", "false");
-    openChip = null;
-    pop.hidden = true;
-  }
-
-  function showPop(chip) {
-    const id = chip.dataset.tech;
-    const t = TECH[id];
-    if (!t) return;
-    if (openChip === chip) return closePop();
-    closePop();
-    const host = document.querySelector("dialog[open]") || document.body; // stay above an open dialog
-    host.appendChild(pop);
-    pop.setAttribute("aria-label", t.n);
-    pop.innerHTML =
-      `<div class="tech-pop-head">${icon(id)}<h4>${t.n}</h4></div>` +
-      (t.u ? `<p>${t.u}</p>` : "") +
-      (t.l ? `<a href="${t.l}" target="_blank" rel="noopener noreferrer">Official site ↗</a>` : "");
-    pop.hidden = false;
-    const r = chip.getBoundingClientRect();
-    const w = pop.offsetWidth, hgt = pop.offsetHeight;
-    let left = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
-    let top = r.bottom + 10;
-    if (top + hgt > window.innerHeight - 12) top = Math.max(12, r.top - hgt - 10);
-    pop.style.left = left + "px";
-    pop.style.top = top + "px";
-    chip.setAttribute("aria-expanded", "true");
-    openChip = chip;
-  }
-
-  document.addEventListener("click", (e) => {
-    const chip = e.target.closest(".tech");
-    if (chip) { e.preventDefault(); showPop(chip); return; }
-    if (!e.target.closest(".tech-pop")) closePop();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && openChip) { const c = openChip; closePop(); c.focus(); e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  window.addEventListener("scroll", closePop, { passive: true, capture: true });
-  window.addEventListener("resize", closePop);
-
-  /* ── case study dialog ── */
-  const cs = $("#caseStudy");
-  if (!cs) return;
-  let opener = null;
-
-  const clone = (el) => (el ? el.cloneNode(true) : null);
-  const block = (label, node) => {
-    if (!node) return null;
-    const wrap = document.createElement("div");
-    wrap.className = "cs-block";
-    if (label) wrap.insertAdjacentHTML("afterbegin", `<span class="cs-label">${label}</span>`);
-    wrap.appendChild(node);
-    return wrap;
-  };
-
-  function openStudy(card, trigger) {
-    opener = trigger;
-    const q = (s) => $(s, card);
-    $("#csKind").textContent = card.dataset.kind || "Project";
-    $("#csTitle").textContent = q("h3").textContent;
-    $("#csSub").textContent = (q(".project-sub") || {}).textContent || "";
-
-    const main = $("#csMain"), side = $("#csSide"), actions = $("#csActions");
-    main.innerHTML = side.innerHTML = actions.innerHTML = "";
-
-    // left: problem -> solution -> features
-    const problem = clone(q(".project-problem"));
-    const summary = clone(q(".project-summary"));
-    const list = clone(q(".project-list"));
-    [problem, summary, list].forEach((n) => n && main.appendChild(n));
-
-    // optional extra fields you can add on a card: data-challenge, data-result
-    [["The hard part", card.dataset.challenge], ["Result", card.dataset.result]].forEach(([label, text]) => {
-      if (!text) return;
-      const p = document.createElement("p");
-      p.textContent = text;
-      main.appendChild(block(label, p));
+  /* Skills: click a logo to see where I used it. */
+  const techDetail = $("#techDetail");
+  $$(".tech").forEach((btn) => {
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", () => {
+      $$(".tech.is-on").forEach((b) => { b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
+      btn.classList.add("is-on");
+      btn.setAttribute("aria-pressed", "true");
+      if (!techDetail) return;
+      techDetail.replaceChildren();
+      const title = document.createElement("h4");
+      title.textContent = btn.dataset.name;
+      const badge = document.createElement("span");
+      badge.className = "tech-badge";
+      badge.textContent = btn.dataset.level;
+      const use = document.createElement("p");
+      use.textContent = btn.dataset.use;
+      techDetail.append(title, badge, use);
     });
+  });
 
-    // right: role, links, stack
-    const facts = clone(q(".project-facts"));
-    if (facts) side.appendChild(block("", facts));
-    const who = clone(q(".project-for"));
-    if (who) side.appendChild(block("", who));
-    const stack = (card.dataset.stack || "").split(",").filter((id) => TECH[id]);
-    if (stack.length) {
-      const row = document.createElement("div");
-      row.className = "chips";
-      row.innerHTML = stack.map((id) => `<button type="button" class="tech" data-tech="${id}" aria-haspopup="dialog" aria-expanded="false">${icon(id)}<span>${TECH[id].n}</span></button>`).join("");
-      side.appendChild(block("Stack", row));
-    }
 
-    // actions: screenshots, contact
-    const shots = $$(".shot", card);
-    if (shots.length) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn btn-solid";
-      b.innerHTML = `<span>View ${shots.length} screenshots</span><span class="arr" aria-hidden="true">→</span>`;
-      b.addEventListener("click", () => shots[0].click());
-      actions.appendChild(b);
-    }
-    const cta = q(".project-cta");
-    if (cta) {
-      const a = document.createElement("a");
-      a.className = "btn btn-mail";
-      a.href = cta.getAttribute("href");
-      a.innerHTML = `<span>Want something like this?</span><span class="arr" aria-hidden="true">→</span>`;
-      actions.appendChild(a);
-    }
-
-    closePop();
-    cs.showModal();
-    document.body.classList.add("cs-open");
-    cs.scrollTop = 0;
-    $(".cs-body", cs).scrollTop = 0;
+  /* Project cards stay short. "View details" opens a pop-up with the full post. */
+  const caseDialog = $("#caseDialog");
+  const caseBody = $("#caseBody");
+  $$(".project-card").forEach((card) => {
+    const problem = card.querySelector(".project-problem");
+    const detail = card.querySelector(".project-detail-inner");
+    if (!problem || !detail || !caseDialog) return;
+    card.classList.add("is-compact");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "project-more";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML = 'View details <span class="chev" aria-hidden="true">↗</span>';
+    problem.after(btn);
+    btn.addEventListener("click", () => {
+      caseBody.replaceChildren();
+      const title = card.querySelector("h3").cloneNode(true);
+      title.id = "caseTitle";
+      const kicker = card.querySelector(".project-kicker, .project-type, .eyebrow");
+      const head = document.createElement("header");
+      head.className = "case-head";
+      if (kicker) head.append(kicker.cloneNode(true));
+      head.append(title);
+      const hl = card.querySelector(".project-hl");
+      if (hl) head.append(hl.cloneNode(true));
+      const body = detail.cloneNode(true);
+      body.className = "case-content";
+      const cta = card.querySelector(".project-cta");
+      caseBody.append(head, body);
+      if (cta) { const c = cta.cloneNode(true); c.classList.add("case-cta"); caseBody.append(c); }
+      caseDialog.showModal();
+      caseDialog.scrollTop = 0;
+      document.documentElement.classList.add("has-dialog");
+    });
+  });
+  if (caseDialog) {
+    const closeCase = () => caseDialog.close();
+    caseDialog.querySelector(".case-close").addEventListener("click", closeCase);
+    caseDialog.addEventListener("click", (event) => { if (event.target === caseDialog) closeCase(); });
+    caseDialog.addEventListener("close", () => document.documentElement.classList.remove("has-dialog"));
   }
 
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-open-case]");
-    if (btn) openStudy(btn.closest(".project-card"), btn);
-  });
-  $("#csClose").addEventListener("click", () => cs.close());
-  cs.addEventListener("click", (e) => { if (e.target === cs) cs.close(); });
-  cs.addEventListener("close", () => {
-    document.body.classList.remove("cs-open");
-    closePop();
-    if (opener) opener.focus({ preventScroll: true });
-  });
 })();
