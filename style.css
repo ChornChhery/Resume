@@ -3572,3 +3572,42 @@ html, body { overflow-x: clip; }
   .wall-tab, .doc-link, .btn, .case-arrow { min-height: 44px; }
   .doc-link { display: inline-flex; align-items: center; }
 }
+
+/* ── project story: problem, what I built, my part, next step ── */
+.project-problem { margin-top: 14px; font-size: 0.98rem; line-height: 1.5; }
+.project-problem span, .project-summary .lbl { display: block; margin-bottom: 3px; color: var(--rust); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.project-summary .lbl { margin-top: 4px; }
+.project-facts { margin: 14px 0 6px; border-top: 1px solid var(--line-strong); }
+.project-facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.45; }
+.project-facts dt { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px; }
+.project-facts a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.project-cta { display: inline-block; margin-top: 14px; padding: 11px 16px; color: var(--white); background: var(--forest); border-radius: 3px; font-size: 0.92rem; text-decoration: none; }
+.project-cta:hover, .project-cta:focus-visible { background: var(--forest-soft); outline: 2px solid var(--acid-deep); outline-offset: 2px; }
+.contact-cta { margin-top: 18px; display: inline-flex; }
+.rail-more { margin: 0 0 14px; padding: 8px 14px; color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: 3px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.rail-more:hover { border-color: var(--ink); }
+.rail-collapsed .shot:nth-child(n+6) { display: none; }
+.project-quote { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid var(--rust); background: var(--paper-2); font-size: 0.95rem; }
+.project-quote cite { display: block; margin-top: 4px; color: var(--muted); font-size: 0.82rem; font-style: normal; }
+
+/* short desktop screens: keep the action buttons on the first screen */
+@media (min-width: 900px) and (max-height: 980px) {
+  .studio-stage { padding-top: 72px; padding-bottom: 20px; gap: 8px 28px; }
+  .studio-copy { gap: 8px; }
+  .studio-lede { font-size: 1rem; line-height: 1.45; }
+  .studio-note { display: none; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .studio-stage { grid-template-columns: minmax(160px, 0.6fr) minmax(0, 1.3fr) minmax(160px, 0.6fr); }
+}
+
+@media (min-width: 900px) and (max-height: 820px) { .wordmark { font-size: clamp(3.5rem, 11vw, 9rem); } }
+@media (max-width: 720px) {
+  .wordmark { font-size: clamp(3.2rem, 17vw, 5.5rem); }
+  .studio-stage { padding-top: 64px; gap: 10px; }
+  .studio-stage > .studio-portrait, .studio-stage > .studio-badge { display: none; }
+}
+
+@media (min-width: 900px) and (max-height: 820px) { .studio-stage { padding-top: 60px; padding-bottom: 12px; gap: 4px 24px; } .studio-copy { gap: 6px; } }
+@media (min-width: 900px) and (max-height: 740px) { .wordmark { font-size: clamp(3rem, 9vw, 7rem); } }
+@media (max-width: 720px) { .portrait-card, .badge { display: none; } }

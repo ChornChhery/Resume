@@ -424,4 +424,23 @@
     });
   });
 
+
+  /* Long screenshot rows show five pictures first, with a button for the rest. */
+  $$(".shot-rail").forEach((rail) => {
+    const count = rail.querySelectorAll(".shot").length;
+    if (count <= 6) return;
+    rail.classList.add("rail-collapsed");
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "rail-more";
+    more.textContent = `Show all ${count} screenshots`;
+    more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => {
+      const open = rail.classList.toggle("rail-collapsed") === false;
+      more.textContent = open ? "Show fewer" : `Show all ${count} screenshots`;
+      more.setAttribute("aria-expanded", String(open));
+    });
+    rail.after(more);
+  });
+
 })();
