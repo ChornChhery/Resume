@@ -10,18 +10,18 @@
   --forest: #0a2a1c;
   --forest-deep: #061b12;
   --forest-soft: #123c29;
-  --paper: #f0ece1;
-  --paper-2: #e6e1d2;
-  --paper-3: #d9d2bf;
-  --white: #faf8f1;
+  --paper: #eef0ec;
+  --paper-2: #e1e5df;
+  --paper-3: #d0d6cc;
+  --white: #fafbf9;
   --ink: #12241b;
   --ink-soft: #3d4b43;
-  --muted: #6f7a70;
+  --muted: #5a625b;
   --acid: #c9f24d;
   --acid-deep: #a9d92f;
-  --rust: #c05a2f;
-  --line: #cdc6b4;
-  --line-strong: #a9a08a;
+  --rust: #9d4823;
+  --line: #c6ccc2;
+  --line-strong: #99a190;
   --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
   --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
@@ -116,7 +116,7 @@ ul {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-radius: 999px;
+  border-radius: 3px;
   transform: translateY(-160%);
   transition: transform 0.25s var(--ease);
 }
@@ -183,7 +183,7 @@ ul {
   text-transform: uppercase;
   padding: 8px 10px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 3px;
   opacity: 0.78;
   transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -222,7 +222,7 @@ ul {
   padding: 9px 0;
   background: rgba(240, 236, 225, 0.84);
   border: 1px solid rgba(18, 36, 27, 0.14);
-  border-radius: 999px;
+  border-radius: 3px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
   color: var(--ink);
   transform: translateY(-50%);
@@ -816,7 +816,7 @@ ul {
   gap: 8px;
   padding: 12px 20px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 3px;
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
@@ -940,7 +940,7 @@ ul {
   padding: 9px 14px;
   background: none;
   border: 1px solid rgba(250, 248, 241, 0.3);
-  border-radius: 999px;
+  border-radius: 3px;
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.16em;
@@ -1220,7 +1220,7 @@ ul {
   padding: 8px 14px 8px 8px;
   background: none;
   border: 1px solid rgba(250, 248, 241, 0.25);
-  border-radius: 999px;
+  border-radius: 3px;
   color: var(--white);
   transition: border-color 0.25s ease, color 0.25s ease;
 }
@@ -1537,7 +1537,7 @@ main {
 .role-badge {
   padding: 3px 7px;
   background: var(--acid);
-  border-radius: 999px;
+  border-radius: 3px;
   font-family: var(--mono);
   font-size: 8px;
   font-weight: 700;
@@ -1602,7 +1602,7 @@ main {
   padding: 3px 7px;
   background: rgba(255, 255, 255, 0.4);
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: 3px;
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.06em;
@@ -3376,7 +3376,7 @@ main {
   background: transparent;
   color: var(--ink);
   border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  border-radius: 3px;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -3515,7 +3515,7 @@ main {
 .project-for b { color: var(--rust); }
 .doc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 4px; }
 .doc-row > span { color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
-.doc-link { display: inline-block; padding: 6px 12px; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.82rem; text-decoration: none; }
+.doc-link { display: inline-block; padding: 6px 12px; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: 3px; font-size: 0.82rem; text-decoration: none; }
 .doc-link:hover, .doc-link:focus-visible { background: var(--acid); border-color: var(--acid-deep); }
 .proj-video { display: block; width: 100%; max-height: 360px; margin-top: 14px; background: #000; border-radius: 4px; }
 .role-list li b { font-weight: 650; }
@@ -3558,3 +3558,17 @@ html, body { overflow-x: clip; }
 @media (hover: none) { .tilt { transform: none !important; } }
 
 .shot-rail { scrollbar-width: thin; scrollbar-color: var(--rust) transparent; }
+
+.role-acc { margin: 14px 0 6px; color: var(--rust); font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* 3D depth for the project cards (used with vanilla-tilt and GSAP) */
+#projects { perspective: 1600px; }
+.project-card { transform-style: preserve-3d; will-change: transform; }
+.project-card .shot-rail { transform: translateZ(18px); }
+@media (hover: none) { #projects { perspective: none; } }
+
+/* touch targets: at least 44px on phones and tablets */
+@media (pointer: coarse) {
+  .wall-tab, .doc-link, .btn, .case-arrow { min-height: 44px; }
+  .doc-link { display: inline-flex; align-items: center; }
+}
