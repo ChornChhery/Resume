@@ -444,31 +444,156 @@
   });
 
 
-  /* Skills: click a logo to see where I used it. */
-  const techDetail = $("#techDetail");
+  /* Skills: hover, focus or tap a logo to see where I used it. */
+  const tip = document.createElement("div");
+  tip.className = "tech-tip";
+  tip.setAttribute("role", "tooltip");
+  tip.hidden = true;
+  document.body.append(tip);
+  let tipFor = null;
+  const hideTip = () => { tip.hidden = true; tipFor = null; };
+  const showTip = (btn) => {
+    tip.replaceChildren();
+    const name = document.createElement("strong");
+    name.textContent = btn.dataset.name;
+    const level = document.createElement("span");
+    level.className = "tech-badge";
+    level.textContent = btn.dataset.level;
+    const use = document.createElement("p");
+    use.textContent = btn.dataset.use;
+    tip.append(name, level, use);
+    tip.hidden = false;
+    tipFor = btn;
+    const r = btn.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    let top = r.top - h - 10;
+    if (top < 8) top = r.bottom + 10;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+  };
   $$(".tech").forEach((btn) => {
-    btn.setAttribute("aria-pressed", "false");
-    btn.addEventListener("click", () => {
-      $$(".tech.is-on").forEach((b) => { b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
-      btn.classList.add("is-on");
-      btn.setAttribute("aria-pressed", "true");
-      if (!techDetail) return;
-      techDetail.replaceChildren();
-      const title = document.createElement("h4");
-      title.textContent = btn.dataset.name;
-      const badge = document.createElement("span");
-      badge.className = "tech-badge";
-      badge.textContent = btn.dataset.level;
-      const use = document.createElement("p");
-      use.textContent = btn.dataset.use;
-      techDetail.append(title, badge, use);
+    btn.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") showTip(btn); });
+    btn.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") hideTip(); });
+    btn.addEventListener("focus", () => showTip(btn));
+    btn.addEventListener("blur", hideTip);
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      showTip(btn);
     });
   });
+  document.addEventListener("click", hideTip);
+  window.addEventListener("scroll", hideTip, { passive: true });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") hideTip(); });
 
-
-  /* Project cards stay short. "View details" opens a pop-up with the full post. */
+  /* Project cards stay short. "View full project" opens a marketplace-style sheet. */
   const caseDialog = $("#caseDialog");
   const caseBody = $("#caseBody");
+  const ppScroll = $("#ppScroll");
+  const ppMain = $("#ppMain");
+  const ppThumbs = $("#ppThumbs");
+  const ppGallery = $(".pp-gallery");
+  const ppStageTag = $("#ppStageTag");
+  const ppType = $("#ppType");
+  const ppTitle = $("#ppTitle");
+  const ppSub = $("#ppSub");
+  const ppHl = $("#ppHl");
+  const ppCta = $("#ppCta");
+  const ppSee = $("#ppSee");
+  const ppFacts = $("#ppFacts");
+  const ppTags = $("#ppTags");
+  const ppNote = $("#ppNote");
+
+  const escapeHtml = (value = "") =>
+    String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+
+  let ppShots = [];
+
+  function setPreview(index) {
+    const shot = ppShots[index];
+    if (!shot || !ppMain) return;
+    ppMain.src = shot.full || shot.thumb;
+    ppMain.alt = shot.alt || `${ppTitle.textContent} preview`;
+    if (ppStageTag) ppStageTag.textContent = shot.label || "Preview";
+    [...ppThumbs.children].forEach((el, i) => {
+      const on = i === index;
+      el.classList.toggle("is-active", on);
+      el.setAttribute("aria-current", String(on));
+    });
+  }
+
+  function openProject(card) {
+    if (!caseDialog) return;
+
+    const type = card.querySelector(".project-year")?.textContent.trim() || "Freelance project";
+    const title = card.querySelector("h3")?.textContent.trim() || "Project";
+    const sub = card.querySelector(".project-sub")?.textContent.trim() || "";
+    const detail = card.querySelector(".project-detail-inner");
+    const cta = card.querySelector(".project-cta");
+
+    ppShots = [...card.querySelectorAll(".shot-rail .shot")].map((shot) => ({
+      full: shot.dataset.src,
+      thumb: shot.querySelector("img")?.getAttribute("src") || shot.dataset.src,
+      alt: shot.dataset.alt || shot.querySelector("img")?.alt || "",
+      label: shot.querySelector(".shot-label")?.textContent.trim() || (shot.dataset.caption || "").split(": ").slice(-1)[0],
+    }));
+
+    ppType.textContent = type;
+    ppTitle.textContent = title;
+    ppSub.textContent = sub;
+    ppHl.innerHTML = [...card.querySelectorAll(".project-hl > li")]
+      .map((li) => `<li>${escapeHtml(li.textContent.trim())}</li>`)
+      .join("");
+
+    if (ppCta) {
+      ppCta.href = cta?.getAttribute("href") || "mailto:chherychorn@gmail.com?subject=Project%20inquiry";
+      ppCta.innerHTML = 'Start a similar project <span aria-hidden="true">↗</span>';
+    }
+
+    const seeLink = detail?.querySelector('a[href^="http"]');
+    if (ppSee) {
+      if (seeLink) {
+        const href = seeLink.getAttribute("href");
+        ppSee.href = href;
+        const label = /github\./i.test(href) ? "Open repository" : "See the live site";
+        ppSee.innerHTML = `${label} <span aria-hidden="true">↗</span>`;
+        ppSee.hidden = false;
+      } else {
+        ppSee.hidden = true;
+        ppSee.removeAttribute("href");
+      }
+    }
+
+    ppFacts.innerHTML = detail?.querySelector(".project-facts")?.innerHTML || "";
+    ppTags.innerHTML = detail?.querySelector(".tag-row")?.innerHTML || "";
+    const note = detail?.querySelector(".post-note");
+    ppNote.innerHTML = note ? note.innerHTML : "";
+    ppNote.hidden = !note;
+
+    if (caseBody && detail) {
+      const clone = detail.cloneNode(true);
+      clone.querySelectorAll(".project-facts, .tag-row, .post-note").forEach((node) => node.remove());
+      caseBody.innerHTML = clone.innerHTML;
+    } else if (caseBody) {
+      caseBody.innerHTML = "";
+    }
+
+    ppThumbs.innerHTML = ppShots
+      .map(
+        (shot, index) =>
+          `<button class="pp-thumb${index === 0 ? " is-active" : ""}" type="button" role="listitem" aria-label="Show ${escapeHtml(shot.alt)}" aria-current="${index === 0}"><img src="${escapeHtml(shot.thumb)}" alt="" loading="lazy"></button>`
+      )
+      .join("");
+    [...ppThumbs.children].forEach((btn, index) => btn.addEventListener("click", () => setPreview(index)));
+    if (ppGallery) ppGallery.hidden = ppShots.length === 0;
+    if (ppShots.length) setPreview(0);
+
+    if (ppScroll) ppScroll.scrollTop = 0;
+    caseDialog.showModal();
+    document.documentElement.classList.add("has-dialog");
+  }
+
   $$(".project-card").forEach((card) => {
     const problem = card.querySelector(".project-problem");
     const detail = card.querySelector(".project-detail-inner");
@@ -478,34 +603,21 @@
     btn.type = "button";
     btn.className = "project-more";
     btn.setAttribute("aria-haspopup", "dialog");
-    btn.innerHTML = 'View details <span class="chev" aria-hidden="true">↗</span>';
+    btn.innerHTML = 'View full project <span class="chev" aria-hidden="true">↗</span>';
     problem.after(btn);
-    btn.addEventListener("click", () => {
-      caseBody.replaceChildren();
-      const title = card.querySelector("h3").cloneNode(true);
-      title.id = "caseTitle";
-      const kicker = card.querySelector(".project-kicker, .project-type, .eyebrow");
-      const head = document.createElement("header");
-      head.className = "case-head";
-      if (kicker) head.append(kicker.cloneNode(true));
-      head.append(title);
-      const hl = card.querySelector(".project-hl");
-      if (hl) head.append(hl.cloneNode(true));
-      const body = detail.cloneNode(true);
-      body.className = "case-content";
-      const cta = card.querySelector(".project-cta");
-      caseBody.append(head, body);
-      if (cta) { const c = cta.cloneNode(true); c.classList.add("case-cta"); caseBody.append(c); }
-      caseDialog.showModal();
-      caseDialog.scrollTop = 0;
-      document.documentElement.classList.add("has-dialog");
-    });
+    btn.addEventListener("click", () => openProject(card));
   });
+
   if (caseDialog) {
-    const closeCase = () => caseDialog.close();
-    caseDialog.querySelector(".case-close").addEventListener("click", closeCase);
-    caseDialog.addEventListener("click", (event) => { if (event.target === caseDialog) closeCase(); });
-    caseDialog.addEventListener("close", () => document.documentElement.classList.remove("has-dialog"));
+    const closeProject = () => caseDialog.close();
+    caseDialog.querySelector(".case-close")?.addEventListener("click", closeProject);
+    $("#ppBack")?.addEventListener("click", closeProject);
+    caseDialog.addEventListener("click", (event) => {
+      if (event.target === caseDialog) closeProject();
+    });
+    caseDialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("has-dialog");
+    });
   }
 
 })();
