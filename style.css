@@ -3623,7 +3623,9 @@ html, body { overflow-x: clip; }
 .tech { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 84px; padding: 12px 6px 10px; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; font-size: 0.78rem; line-height: 1.2; text-align: center; cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease; }
 .tech::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--lv, #8a8f87); }
 .tech[data-level^="At work now"] { --lv: #1f7a4d; } .tech[data-level^="Used at work"] { --lv: #2f6fb3; } .tech[data-level^="Freelance"] { --lv: #b8791c; } .tech[data-level^="Learned"] { --lv: #8a8f87; }
-.tech svg { width: 28px; height: 28px; }
+.tech svg, .tech img { width: 28px; height: 28px; }
+.tech img { object-fit: contain; }
+.tech img.tech-img-wide { width: 74px; max-width: 100%; height: 18px; }
 .tech-mono { display: grid; place-items: center; width: 28px; height: 28px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--forest); background: var(--paper-2); border-radius: 4px; }
 .tech:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: 0 8px 14px -10px rgba(6, 27, 18, 0.5); }
 .tech:focus-visible { outline: 3px solid var(--acid-deep); outline-offset: 2px; }
@@ -3665,6 +3667,7 @@ html, body { overflow-x: clip; }
 .project-tech ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
 .project-tech li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 5px 8px; background: var(--white); border: 1px solid var(--line); border-radius: 3px; font-size: 0.82rem; }
 .project-tech svg { width: 16px; height: 16px; }
+.project-tech li img { width: 16px; height: 16px; object-fit: contain; flex: none; }
 .project-tech .tech-mono { width: 16px; height: 16px; font-size: 8px; }
 @media (prefers-reduced-motion: reduce) { .project-detail, .project-more .chev { transition: none; } }
 
@@ -3716,6 +3719,7 @@ html.has-dialog { overflow: hidden; }
 .tech-tip p { color: rgba(250, 248, 241, 0.9); font-size: 0.88rem; line-height: 1.45; }
 .tag-row .has-logo { display: inline-flex; align-items: center; gap: 6px; }
 .tag-row .has-logo svg { width: 13px; height: 13px; flex: none; }
+.tag-row .has-logo img { width: 15px; height: 15px; object-fit: contain; flex: none; }
 .tag-row .has-logo .tech-mono { width: 15px; height: 15px; font-size: 7px; font-style: normal; }
 .post-why li b { font-weight: 650; }
 .res-link { margin-top: 8px; font-size: 0.88rem; }
