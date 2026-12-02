@@ -3584,6 +3584,10 @@ html, body { overflow-x: clip; }
 .project-facts a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .project-cta { display: inline-block; margin-top: 14px; padding: 11px 16px; color: var(--white); background: var(--forest); border-radius: 3px; font-size: 0.92rem; text-decoration: none; }
 .project-cta:hover, .project-cta:focus-visible { background: var(--forest-soft); outline: 2px solid var(--acid-deep); outline-offset: 2px; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.contact-row .project-cta { margin-top: 0; }
+.project-cta-alt { color: var(--ink); font-size: 0.92rem; text-decoration: underline; text-underline-offset: 3px; }
+.project-cta-alt:hover, .project-cta-alt:focus-visible { color: var(--forest); outline: 2px solid var(--acid-deep); outline-offset: 2px; }
 .contact-cta { margin-top: 18px; display: inline-flex; }
 .rail-more { margin: 0 0 14px; padding: 8px 14px; color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: 3px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
 .rail-more:hover { border-color: var(--ink); }
@@ -4497,3 +4501,10 @@ html.has-dialog { overflow: hidden; }
     padding-top: 24px;
   }
 }
+
+/* language switch for the freelance section */
+.lang-switch { display: inline-flex; gap: 6px; margin-top: 12px; }
+.lang-switch button { padding: 7px 14px; color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: 3px; font-size: 0.9rem; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { color: var(--white); background: var(--forest); border-color: var(--forest); }
+.lang-switch button:focus-visible { outline: 2px solid var(--acid-deep); outline-offset: 2px; }
+#projects[lang="km"], .lang-switch button[lang="km"] { font-family: "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", "Khmer OS", sans-serif; line-height: 1.7; }
