@@ -73,8 +73,8 @@ test('new-tab links prevent opener access', () => {
 });
 
 test('resume, transcript, email, and verified social profiles remain directly reachable', () => {
-  assert.ok(anchors.some((tag) => attribute(tag, 'href') === 'ChornChhery_Resume.pdf' && attribute(tag, 'download') !== null), 'full resume should have a direct download');
-  assert.ok(anchors.some((tag) => attribute(tag, 'href') === 'ChornChhery_Resume_1page.pdf' && attribute(tag, 'download') !== null), 'one-page resume should have a direct download');
+  assert.ok(anchors.some((tag) => attribute(tag, 'href') === 'ChornChhery_Resume.pdf' && attribute(tag, 'download') === null && attribute(tag, 'target') === '_blank'), 'full resume should open in the browser');
+  assert.ok(anchors.some((tag) => attribute(tag, 'href') === 'ChornChhery_Resume_1page.pdf' && attribute(tag, 'download') === null && attribute(tag, 'target') === '_blank'), 'one-page resume should open in the browser');
   assert.ok(hrefs.includes('transcript.pdf'), 'transcript PDF should remain linked');
   for (const href of ['mailto:chherychorn@gmail.com', 'https://github.com/ChornChhery', 'https://www.linkedin.com/in/chhery-chorn/', 'https://t.me/chornchhery']) {
     assert.ok(hrefs.includes(href), `verified contact/profile link missing: ${href}`);
