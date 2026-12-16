@@ -19,6 +19,9 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - Replace images: keep the file name, or change the name in `app.js`. Project screenshots go in `assets/showcase/` (full size, `.png`) and `assets/showcase/thumbs/` (`.jpg`). Photos go in `assets/life/` and `assets/life/thumb/`.
 - Resume / transcript: overwrite the PDF files, keeping the same names.
 
+## After editing app.js or style.css
+Change the `?v=` number on both links in `index.html` (for example to today’s date). Visitors’ browsers then fetch the new files instead of reusing cached ones.
+
 ## Deploy on GitHub Pages
 Push the folder contents to the `Resume` repository, then Settings → Pages → deploy from branch `main`, root. The site will be at https://chornchhery.github.io/Resume/.
 
