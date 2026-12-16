@@ -8,14 +8,14 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no trackers. Works 
 - `app.js` — project data (`P` array), photo list (`L` array), filters, case-file dialog, lightbox, mobile menu.
 - `assets/brand/og-card.jpg` is the 1200×630 share image. `assets/` — brand, fonts, showcase (project screenshots + `thumbs/`), life (photos + `thumb/`), tech icons.
 - `ChornChhery_Resume.pdf`, `ChornChhery_Resume_1page.pdf` (currently identical files), `transcript.pdf`, `sitemap.xml`.
-- `preview/` — screenshots of the implemented site. `QA_REPORT.md` — audit and test results.
+- `preview/` — screenshots (from the earlier version of the site). `CHANGES.md` — what changed in this update.
 
 ## Run locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
 
 ## Update content
-- Text sections: edit `index.html`. Experience entries are `<details class="job">` blocks; copy one to add a role.
-- Add a project: add an object to `P` in `app.js` (`id, c, ty, t, one, o, p, s, m, tech, st`, optional `img` and `sh`). `c` is the filter: `pro | biz | ai | acad`. Empty fields are hidden automatically. Optional `d:[...]` adds the “How it flows” steps. Each project is also reachable at `index.html#case-<id>`.
+- Text sections: edit `index.html`. Skills are `<button class="tech">` chips grouped by category; `data-level` must be one of "Professional experience", "Personal and freelance projects" or "University and learning". Experience entries are `<details class="job">` blocks; copy one to add a role.
+- Add a project: add an object to `P` in `app.js` (`id, c, ty, t, one, o, p, s, m, tech, st`, optional `img` and `sh`). `c` is the filter: `pro | own | acad`. Empty fields are hidden automatically. Optional `d:[...]` adds the “How it flows” steps. Each project is also reachable at `index.html#case-<id>`.
 - Replace images: keep the file name, or change the name in `app.js`. Project screenshots go in `assets/showcase/` (full size, `.png`) and `assets/showcase/thumbs/` (`.jpg`). Photos go in `assets/life/` and `assets/life/thumb/`.
 - Resume / transcript: overwrite the PDF files, keeping the same names.
 
