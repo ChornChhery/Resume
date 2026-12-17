@@ -25,3 +25,7 @@ Originals were not touched. This is a separate copy. Nothing has been published 
 - Education: supplied wording (graduation date, GPA, relevant academic areas). The site keeps its Academic work list below it.
 - ChatBotRAG project text in the PDFs is the supplied text.
 - Site: Biomass and Max Savings project cards updated to the supplied wording.
+
+## Third pass: section order and resume links
+- Section order is now: Experience, Skills, Projects, Education, Contact, Jamoon, Life (numbers 01-05, Jamoon "Log 06", Life 07). Navigation follows the same order.
+- Why the site showed only one page: every "Resume" button opened ChornChhery_Resume.pdf (the full CV), and in the original files both PDFs were identical one-page files. The one-page PDF was not linked anywhere. Now the hero and Contact have "Full resume (2 pages)" and "One-page resume" buttons; the top-bar Resume button opens the full CV. Sitemap lists both PDFs.
