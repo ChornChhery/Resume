@@ -17,3 +17,11 @@ Originals were not touched. This is a separate copy. Nothing has been published 
 - ChatBotRAG card rewritten from the repository (weighted BM25 + vector fusion, optional re-ranking, SignalR streaming, JWT with Admin/User roles, BLEU/GLEU/F1/LLM-judge evaluation, xUnit tests). "I built all of it" removed.
 - DataPilot AI: Kubernetes removed from its stack. Hero text no longer says "own it from screen to database".
 - Tests updated; `CHROME_PATH` env var lets the browser test use an installed Chrome.
+
+## Second pass: aligned to the supplied CV text
+- Experience intros and bullets on the site and in both PDFs now use the supplied wording word for word (job titles, dates, locations as supplied).
+- Both PDFs use the same text. The one-page CV is the same content at a smaller type size; the full CV is two pages.
+- Skills: Vite removed (not in the supplied list); "Others" renamed "Other Tools and Practices".
+- Education: supplied wording (graduation date, GPA, relevant academic areas). The site keeps its Academic work list below it.
+- ChatBotRAG project text in the PDFs is the supplied text.
+- Site: Biomass and Max Savings project cards updated to the supplied wording.

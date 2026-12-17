@@ -48,20 +48,22 @@ for pdf in ("ChornChhery_Resume.pdf", "ChornChhery_Resume_1page.pdf"):
     for n, j in enumerate(data["jobs"]):
         for field in ("title", "company", "dates"):
             check(norm(j[field]) in t, f"{pdf}: {field} of role '{j['title']}' missing: {j[field]}")
-        bullets = j["bullets"] if full else br.SHORT[n]
-        if full:
-            check(norm(j["intro"]) in t, f"{pdf}: intro of role '{j['title']}' missing")
-        for b in bullets:
+        check(norm(j["intro"]) in t, f"{pdf}: intro of role '{j['title']}' missing")
+        for b in j["bullets"]:
             check(norm(b) in t, f"{pdf}: bullet missing for '{j['title']}': {b[:70]}")
     for g, items in data["skills"]:
         check(norm(g) in t, f"{pdf}: skill group missing: {g}")
         check(norm(", ".join(items)) in t, f"{pdf}: skill list differs for {g}")
     check("chatbotrag" in t and "github.com/chornchhery/rag" in t, f"{pdf}: selected project missing")
-    for needle in ("3.69 / 4.00", "26 october 2026", "2022-2026", "chherychorn@gmail.com", "linkedin.com/in/chhery-chorn",
-                   "github.com/chornchhery", "chornchhery.github.io/resume", "khmer (native)"):
+    for needle in ("3.69 / 4.00", "26 october 2026", "2022 - 2026", "chherychorn@gmail.com", "linkedin.com/in/chhery-chorn",
+                   "github.com/chornchhery", "chornchhery.github.io/resume", "khmer: native"):
         check(needle in t, f"{pdf}: education/contact fact missing: {needle}")
 # the one-page and full versions must not contradict each other: same roles, same skills, same project stack
-check(norm(br.PROJECT["stack"]) in norm(pdf_text("ChornChhery_Resume_1page.pdf")), "project stack differs in the one-page CV")
+for pdf in ("ChornChhery_Resume.pdf", "ChornChhery_Resume_1page.pdf"):
+    t = norm(pdf_text(pdf))
+    check(norm(br.PROJECT["stack"]) in t, f"{pdf}: project stack missing")
+    for b in br.PROJECT["bullets"]:
+        check(norm(b) in t, f"{pdf}: project bullet missing: {b[:60]}")
 
 # ---------------------------------------------------------------- 2. removed / unconfirmed claims
 FORBIDDEN = [
