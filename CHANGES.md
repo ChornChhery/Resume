@@ -29,3 +29,10 @@ Originals were not touched. This is a separate copy. Nothing has been published 
 ## Third pass: section order and resume links
 - Section order is now: Experience, Skills, Projects, Education, Contact, Jamoon, Life (numbers 01-05, Jamoon "Log 06", Life 07). Navigation follows the same order.
 - Why the site showed only one page: every "Resume" button opened ChornChhery_Resume.pdf (the full CV), and in the original files both PDFs were identical one-page files. The one-page PDF was not linked anywhere. Now the hero and Contact have "Full resume (2 pages)" and "One-page resume" buttons; the top-bar Resume button opens the full CV. Sitemap lists both PDFs.
+
+## Fourth pass: portfolio review
+- Privacy: transcript.pdf redacted (student ID removed from page and text); three emails blurred in the RAG admin screenshot.
+- Case files: new "Main technical decisions" field; ChatBotRAG now has problem, intended users, decisions and status (all checked against the repo). Intended users added for the factory system and BiomassX. Jamoon Store no longer reads as finished.
+- SEO: Open Graph and Twitter text updated, og:site_name, image alt, author, theme colour, JSON-LD description, robots.txt, sitemap lists both PDFs.
+- Khmer: three new labels. Cache version is now 20261217b.
+- Verification: see the final report; extra checks (responsive overflow, nav anchors, case file, lightbox, Khmer toggle, links) all pass.
