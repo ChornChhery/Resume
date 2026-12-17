@@ -118,7 +118,6 @@ def build(out_path: Path, data, full: bool):
 
     S = []
     S.append(Paragraph("Chorn Chhery", name))
-    S.append(Paragraph(HEADLINE, head))
     S.append(Paragraph(LOCATION, center))
     contacts = [f'<link href="mailto:{data["email"]}" color="#1a4fa3">{esc(data["email"])}</link>']
     for u in data["sameas"]:
@@ -162,7 +161,8 @@ def build(out_path: Path, data, full: bool):
     S.append(Paragraph("Relevant academic areas: " + esc(data["edu_areas"]), base))
 
     section("LANGUAGES")
-    S.append(Paragraph(esc(data["edu_langs"].replace("; ", " | ")), base))
+    for lang in data["edu_langs"].split("; "):
+        S.append(Paragraph(esc(lang.replace(": ", " — ")), base))
 
     doc = SimpleDocTemplate(
         str(out_path), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm, topMargin=11 * mm, bottomMargin=10 * mm,

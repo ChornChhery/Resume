@@ -36,3 +36,9 @@ Originals were not touched. This is a separate copy. Nothing has been published 
 - SEO: Open Graph and Twitter text updated, og:site_name, image alt, author, theme colour, JSON-LD description, robots.txt, sitemap lists both PDFs.
 - Khmer: three new labels. Cache version is now 20261217b.
 - Verification: see the final report; extra checks (responsive overflow, nav anchors, case file, lightbox, Khmer toggle, links) all pass.
+
+## Fifth pass: requested edits
+- Removed "/ FIELD LOG" from the brand and "Log 00" from the hero; Jamoon's "Log 06" label is now "My start-up".
+- Resume buttons: top bar and hero say "Resume" (one page). Contact has "Resume" (one page) and "Full Resume" (two pages). Full Resume appears only in Contact.
+- CV PDFs: headline line removed; Languages is one per line (Khmer — Native, Thai — Advanced, English — Intermediate).
+- Hero: new introduction text, and new "Work on" and "Study" lines.

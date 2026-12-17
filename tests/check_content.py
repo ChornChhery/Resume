@@ -54,9 +54,10 @@ for pdf in ("ChornChhery_Resume.pdf", "ChornChhery_Resume_1page.pdf"):
     for g, items in data["skills"]:
         check(norm(g) in t, f"{pdf}: skill group missing: {g}")
         check(norm(", ".join(items)) in t, f"{pdf}: skill list differs for {g}")
+    check("software developer | ai engineer" not in t, f"{pdf}: headline line should not be in the CV")
     check("chatbotrag" in t and "github.com/chornchhery/rag" in t, f"{pdf}: selected project missing")
     for needle in ("3.69 / 4.00", "26 october 2026", "2022 - 2026", "chherychorn@gmail.com", "linkedin.com/in/chhery-chorn",
-                   "github.com/chornchhery", "chornchhery.github.io/resume", "khmer: native"):
+                   "github.com/chornchhery", "chornchhery.github.io/resume", "khmer", "native", "thai", "advanced", "english", "intermediate"):
         check(needle in t, f"{pdf}: education/contact fact missing: {needle}")
 # the one-page and full versions must not contradict each other: same roles, same skills, same project stack
 for pdf in ("ChornChhery_Resume.pdf", "ChornChhery_Resume_1page.pdf"):
