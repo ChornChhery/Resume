@@ -13,7 +13,8 @@
 8. Jamoon Store: its stack line is long (FluentValidation, Serilog, Docker Compose, Vite and others). I could not check it. The case file no longer says its features are finished. Tell me which parts work and I will list them as built.
 9. NestJS: no evidence for it anywhere in the site or the RAG repo, so it is not listed. Tell me which project used it.
 10. Vite: kept only in the Jamoon Store stack, not in Skills (your supplied CV skills list does not include it). Say if you want it back in Skills.
-11. Six Canva links in the Education section could not be opened from here.
+11. The six Canva links and the transcript link were removed from Education at your request. `transcript.pdf` is still in the repo and still reachable by its URL; delete it (and consider rewriting git history) if you do not want it public.
+11b. Your transcript lists an "Internship" (pass) in Summer 2024 and "Cooperative Education" in Semester 1/2025. The CV shows internships from Feb 2025 and Aug 2025 only. Confirm the dates are right.
 
 ## Claims and skill levels to confirm
 12. pgvector (where used), NLP, LangChain, Chroma, MVC, Debugging, Error Handling, API Testing, LLM Integration, CI/CD and Telegram Bot API have the levels I chose (shown by the colour bar). Confirm each.

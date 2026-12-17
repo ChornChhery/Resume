@@ -42,3 +42,7 @@ Originals were not touched. This is a separate copy. Nothing has been published 
 - Resume buttons: top bar and hero say "Resume" (one page). Contact has "Resume" (one page) and "Full Resume" (two pages). Full Resume appears only in Contact.
 - CV PDFs: headline line removed; Languages is one per line (Khmer — Native, Thai — Advanced, English — Intermediate).
 - Hero: new introduction text, and new "Work on" and "Study" lines.
+
+## Sixth pass: Education section
+- Removed the transcript link and all six Canva slide links from Education (no links left in the section).
+- Added Coursework (course names taken from the transcript, grouped) and Tools used at university (R, C and C++, K-Means, Decision Trees, XGBoost, from your skills decisions). Academic work entries now read as full sentences with the same facts; Thai-language presentations are noted in text.
