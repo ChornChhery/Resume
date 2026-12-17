@@ -63,10 +63,12 @@ nav a{display:inline-flex;align-items:center;min-height:44px}.cta{min-height:44p
 .tech-wrap{display:grid;gap:26px}.tech-help{margin:0;font:14px var(--mono)}.tech-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:13px var(--mono);margin:0}
 .lv{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);margin-right:6px;vertical-align:-2px}.lv-now{background:#b43a0a}.lv-before{background:#27466a}.lv-own{background:#3b6b4a}.lv-uni{background:#8a8473}
 .tech-group h3{margin:0 0 10px;font-size:24px}.tech-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.tech{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;background:var(--card);border:2px solid var(--ink);border-bottom-width:6px;cursor:pointer;font:13px/1.2 var(--mono);color:var(--ink);text-align:center}
+.tech-list>li{display:flex}.tech{width:100%;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;background:var(--card);border:2px solid var(--ink);border-bottom-width:6px;cursor:pointer;font:13px/1.2 var(--mono);color:var(--ink);text-align:center}
 .tech svg,.tech img{width:30px;height:30px;flex:none}.tech img.tech-img-wide{width:74px;height:18px}
 .tech[data-level="Professional experience"]{border-bottom-color:#b43a0a}.tech[data-level^="Personal"]{border-bottom-color:#3b6b4a}.tech[data-level^="University"]{border-bottom-color:#8a8473}.tech-ico{width:30px;height:30px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);font:700 10px/1 var(--mono);letter-spacing:-.02em}.tech-also+.tech-also{margin-top:-14px}
 .tech:hover,.tech[aria-expanded=true]{box-shadow:4px 4px 0 var(--org);transform:translate(-2px,-2px)}.tech-also{font:14px var(--mono);margin:0}
 #tip{position:fixed;z-index:60;width:min(300px,calc(100vw - 16px));background:var(--ink);color:var(--paper);padding:12px 14px 14px;border:2px solid var(--org);box-shadow:6px 6px 0 var(--org);font:15px/1.45 Georgia,serif}
 #tip[hidden]{display:none}#tip strong{display:block;font:700 26px/1 var(--hd);text-transform:uppercase}#tip em{display:inline-block;margin:8px 0 6px;padding:2px 8px;background:var(--paper);color:var(--ink);font:12px var(--mono);font-style:normal;text-transform:uppercase}#tip p{margin:0}
 @media(max-width:640px){.tech-list{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+
+.tech>span:last-child{max-width:100%;overflow-wrap:anywhere;text-align:center}.tech[data-name="Authentication and Authorization"]{font-size:11px}.tech[data-name="Authentication and Authorization"] span{font-size:11px}
